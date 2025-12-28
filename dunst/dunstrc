@@ -1,0 +1,32 @@
+[global]
+    ### --- COMPORTAMIENTO ACTUALIZADO (v1.12.0+) ---
+    monitor = 0
+    follow = mouse
+    width = 300
+    # Nueva sintaxis para altura dinámica
+    height = (0, 120)
+    origin = top-right
+    # Nueva sintaxis para offset
+    offset = (15, 45)
+    
+    # Motor de búsqueda (Asegurate de que 'which rofi' devuelva esta ruta)
+    dmenu = /usr/bin/rofi -dmenu -p "Acciones:"
+    show_indicators = true
+
+    ### --- ESTILO PÍLDORA ---
+    corner_radius = 20
+    frame_width = 3
+    padding = 15
+    horizontal_padding = 20
+    
+    background = "#111111"
+    foreground = "#dcd7ba"
+    frame_color = "#a37722"
+
+    ### --- INTERACCIÓN ---
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = context
+    mouse_right_click = close_all
+
+    font = JetBrainsMono Nerd Font 10
+    format = "<b>%s</b>\n%b"

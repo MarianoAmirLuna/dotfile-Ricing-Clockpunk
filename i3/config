@@ -1,0 +1,152 @@
+# i3 config file (v4) - Personalizado para Mael
+# Estética: Clockpunk / Paleta: Bronce y Éter
+
+# Tecla Mod (Windows/Super)
+set $mod Mod4
+
+# Fuente del sistema (JetBrains Mono como elegiste)
+font pango:JetBrains Mono 10
+
+# --- AUTOARRANQUE (Configuración de Hardware y Estética) ---
+
+# Configuración de resolución (Usando el output 'default' detectado)
+exec_always --no-startup-id xrandr --output default --mode 1920x1080
+
+# Fondo de pantalla Steampunk
+exec_always --no-startup-id feh --bg-fill ~/ricing/fondo_steampunk.jpg
+
+# Gestor de notificaciones (Dunst)
+exec --no-startup-id dunst
+
+# --- AJUSTES DE VISIBILIDAD ---
+# Definir un grosor de borde constante para todas las ventanas
+default_border pixel 3
+default_floating_border pixel 3
+# --- COLORES "BRONCE Y ÉTER" ---
+# Estructura:                    clase   borde   fondo   texto    indicador vástago
+client.focused                   #bf7500 #1A1612 #ffff70 #5FA69B   #bf7500
+client.focused_inactive          #3D2B1F #1A1612 #D9A05B #1A1612   #3D2B1F
+client.unfocused                 #3D2B1F #1A1612 #D9A05B #1A1612   #3D2B1F
+client.urgent                    #5FA69B #5FA69B #E8D5B5 #5FA69B   #5FA69B
+client.placeholder               #1A1612 #1A1612 #E8D5B5 #1A1612   #1A1612
+client.background                #1A1612
+
+# --- ATAJOS DE TECLADO ---
+
+# Iniciar Kitty
+bindsym $mod+Return exec kitty
+
+# Iniciar Rofi (Lanzador de aplicaciones)
+bindsym $mod+d exec --no-startup-id rofi -show drun
+
+# Abrir Thunar (Gestor de archivos)
+bindsym $mod+e exec thunar
+
+# Cerrar ventana enfocada
+bindsym $mod+Shift+q kill
+
+# --- NAVEGACIÓN Y DISEÑO ---
+
+# Usar el mouse para mover ventanas flotantes
+floating_modifier $mod
+
+# Cambiar foco (Teclas de flecha o JKLñ)
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Mover ventana enfocada
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Modos de diseño
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+Shift+space floating toggle
+
+# Cambiar division a modo horizontal
+bindsym $mod+h split h
+# Cambiar division a modo vertical
+bindsym $mod+v split v
+
+# --- ESPACIOS DE TRABAJO (Workspaces) ---
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+
+# --- SISTEMA ---
+
+# Recargar configuración
+bindsym $mod+Shift+c reload
+# Reiniciar i3 in-place
+bindsym $mod+Shift+r restart
+# Salir (Log out)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m '¿Cerrar sesión?' -B 'Sí' 'i3-msg exit'"
+
+# Modo de redimensión
+mode "resize" {
+        bindsym Left resize shrink width 3 px or 3 ppt
+        bindsym Down resize grow height 3 px or 3 ppt
+        bindsym Up resize shrink height 3 px or 3 ppt
+        bindsym Right resize grow width 3 px or 3 ppt
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Una opcion mas estilizada que i3bar, pero menos pesada que polybar es i3status-rust
+# Barra de estado simple (i3bar)
+#bar {
+#        position top
+#        status_command i3status
+#        height 23
+#        colors {
+#                background #1A1612
+#                statusline #E8D5B5
+#                separator  #A65E2E
+#                focused_workspace  #A65E2E #1A1612 #E8D5B5
+#                active_workspace   #1A1612 #1A1612 #D9A05B
+#                inactive_workspace #1A1612 #1A1612 #D9A05B
+#                urgent_workspace   #5FA69B #5FA69B #E8D5B5
+#        }
+#}
+
+
+# Espacios entre las ventanas
+gaps outer 2
+gaps inner 5
+gaps top 10
+
+# Forzar que el control de volumen sea una ventana flotante
+for_window [class="Pavucontrol"] floating enable sticky enable border normal
+
+# Ejecuta al inicio feh para colocar la imagen como fondo de pantalla
+exec feh --bg-fill ~/ricing/fondo_steampunk.jpg
+
+# Ejecuta picom (hace a las ventanas transparentes) en segundo plano
+# Mata todo, espera un segundo y lanza Picom ignorando CUALQUIER otro archivo
+exec_always --no-startup-id "pkill -9 picom; sleep 1; picom -b --config ~/.config/picom/picom.conf"
+
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+
+# Atajo para bloquear pantalla
+bindsym $mod+Shift+x exec --no-startup-id /home/mael/.config/i3/lock.sh
+
+bindsym $mod+u exec notify-send "Asi se representa a la UTN"
+

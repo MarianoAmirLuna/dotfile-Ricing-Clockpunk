@@ -1,0 +1,112 @@
+configuration {
+    /* Modos activos y configuración de terminal */
+    modi: "drun,run,window";
+    show-icons: true;
+    terminal: "kitty"; 
+    drun-display-format: "{name}"; /* Limpia el nombre de la app */
+    location: 0;
+    disable-history: false;
+    hide-scrollbar: true;
+    
+    /* Etiquetas personalizadas */
+    display-drun: "  SISTEMA ";
+    display-run: " 󰁔 EJECUTAR ";
+    display-window: " 󰖲 VENTANAS ";
+    sidebar-mode: true; /* Permite cambiar entre modos con Shift+Left/Right */
+}
+
+* {
+    bg: #111111cc;      
+    bg-alt: #1a1a1acc;  
+    fg: #dcd7ba;        /* Latón/Pergamino */
+    accent: #a37722;    /* Latón envejecido */
+    urgent: #a65e2e;    /* Cobre para alertas */
+    
+    background-color: transparent;
+    text-color: @fg;
+    spacing: 0;
+}
+
+window {
+    width: 35%;
+    transparency: "real";
+    background-color: @bg;
+    border: 1px;
+    border-color: @accent;
+    border-radius: 15px;
+}
+
+mainbox {
+    padding: 10px;
+    children: [inputbar, listview, mode-switcher];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    margin: 0 0 10px 0;
+    border-radius: 15px;
+    border: 0 0 1px 0;
+    border-color: @accent;
+    children: [prompt, entry];
+}
+
+prompt {
+    background-color: @accent;
+    text-color: #111111;
+    padding: 8px;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    padding: 8px;
+    placeholder: "Buscar...";
+    placeholder-color: #555555;
+    text-color: @fg;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    scrollbar: false;
+    fixed-height: false;
+}
+
+element {
+    padding: 8px;
+    spacing: 10px;
+    border-radius: 12px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #111111;
+}
+
+element-icon {
+    size: 24px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+/* BARRA LATERAL: Para alternar modos de búsqueda */
+mode-switcher {
+    spacing: 0;
+    margin: 10px 0 0 0;
+}
+
+button {
+    padding: 8px;
+    background-color: @bg-alt;
+    text-color: @fg;
+    vertical-align: 0.5; 
+    horizontal-align: 0.5;
+}
+
+button selected {
+  background-color: @bg;
+  text-color: @accent;
+}

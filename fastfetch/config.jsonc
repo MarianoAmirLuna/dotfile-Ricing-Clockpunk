@@ -1,0 +1,60 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "~/ricing/steampunk-owl.PNG",
+        "type": "kitty",
+        //"width": 18,
+        //"height": 14,
+        "width": 19,
+        "height": 21,
+        "padding": {
+            "top": 2,
+            "left": 4
+        }
+    },
+    "display": {
+        "separator": " : ",
+        "color": {
+            "keys": "yellow" // Color Bronce
+        }
+    },
+    "modules": [
+        "break",
+        {
+            "type": "title",
+            "format": " \u001b[33m Ing. Mael\u001b[0m"
+        },
+        "break",
+
+        // --- BLOQUE HARDWARE ---
+        { "type": "custom", "format": "\u001b[33m┌─────────────── Hardware ─────────────────────┐\u001b[0m" },
+        { "type": "host",   "key": "│ 󰌢 PC      ", "keyColor": "yellow" },
+        { "type": "cpu",    "key": "│ 󰓅 CPU     ", "keyColor": "yellow" },
+        { "type": "gpu",    "key": "│ 󰢮 GPU     ", "keyColor": "yellow" },
+        { "type": "memory", "key": "│ 󰍛 RAM     ", "keyColor": "yellow" },
+        { "type": "disk",   "key": "│ 󰋊 DISCO   ", "keyColor": "yellow" },
+        { "type": "custom", "format": "\u001b[33m└──────────────────────────────────────────────┘\u001b[0m" },
+
+        "break",
+
+        // --- BLOQUE SOFTWARE ---
+        { "type": "custom", "format": "\u001b[33m┌─────────────── Software ───────────────┐\u001b[0m" },
+        { "type": "os",       "key": "│  SISTEMA ", "keyColor": "yellow" },
+        { "type": "kernel",   "key": "│ 󰒋 NUCLEO  ", "keyColor": "yellow" },
+        { "type": "packages", "key": "│ 󰏖 PKGS    ", "keyColor": "yellow" },
+        { "type": "shell",    "key": "│ 󱆃 SHELL   ", "keyColor": "yellow" },
+        { "type": "terminal", "key": "│ 󰆍 TERM    ", "keyColor": "yellow" },
+        { "type": "custom", "format": "\u001b[33m└────────────────────────────────────────┘\u001b[0m" },
+
+        "break",
+
+        // --- BLOQUE ENTORNO ---
+        { "type": "custom", "format": "\u001b[33m┌─────────────── Entorno ────────────────┐\u001b[0m" },
+        { "type": "de",      "key": "│ 󰨇 ENTORNO ", "keyColor": "yellow" }, // Detectará Xfce
+        { "type": "wm",      "key": "│ 󱂬 WINDOWS ", "keyColor": "yellow" }, // Detectará i3wm
+        { "type": "uptime",  "key": "│ 󰅐 UPTIME  ", "keyColor": "yellow" },
+        { "type": "datetime","key": "│ 󰃭 FECHA   ", "keyColor": "yellow", "format": "{1}/{3}/{11} {14}:{17}" },
+        { "type": "custom",  "format": "\u001b[33m└────────────────────────────────────────┘\u001b[0m" },
+        "break"
+    ]
+}
